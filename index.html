@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FunBox 🎮</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#222;
+color:white;
+text-align:center;
+margin:0;
+padding:20px;
+}
+
+button{
+padding:10px 20px;
+margin:5px;
+font-size:18px;
+cursor:pointer;
+border:none;
+border-radius:10px;
+}
+
+.card{
+background:#333;
+padding:20px;
+margin:20px auto;
+border-radius:15px;
+max-width:500px;
+}
+
+#bubble{
+width:100px;
+height:100px;
+background:deepskyblue;
+border-radius:50%;
+margin:auto;
+cursor:pointer;
+}
+
+#spinner{
+font-size:70px;
+display:inline-block;
+transition:transform 1s;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 FunBox</h1>
+<p>Your boredom killer!</p>
+
+<div class="card">
+<h2>🌀 Fidget Spinner</h2>
+<div id="spinner">🌀</div><br>
+<button onclick="spin()">Spin</button>
+</div>
+
+<div class="card">
+<h2>🫧 Bubble Pop</h2>
+<div id="bubble" onclick="popBubble()"></div>
+<p id="popText">Pop the bubble!</p>
+</div>
+
+<div class="card">
+<h2>🎲 Guess Number</h2>
+<input id="guess" type="number">
+<button onclick="guess()">Guess</button>
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h2>🎨 Random Colour</h2>
+<button onclick="colour()">Change Background</button>
+</div>
+
+<script>
+let num=Math.floor(Math.random()*10)+1;
+
+function spin(){
+document.getElementById("spinner").style.transform=
+"rotate("+(720+Math.random()*720)+"deg)";
+}
+
+function popBubble(){
+document.getElementById("popText").innerHTML="POP! 💥";
+setTimeout(()=>{
+document.getElementById("popText").innerHTML="Pop the bubble!";
+},1000);
+}
+
+function guess(){
+let g=document.getElementById("guess").value;
+if(g==num){
+document.getElementById("result").innerHTML="🎉 Correct!";
+num=Math.floor(Math.random()*10)+1;
+}else{
+document.getElementById("result").innerHTML="❌ Try Again!";
+}
+}
+
+function colour(){
+document.body.style.background=
+"hsl("+Math.random()*360+",70%,25%)";
+}
+</script>
+
+</body>
+</html>
