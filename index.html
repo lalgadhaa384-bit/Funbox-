@@ -188,39 +188,6 @@ board=["","","","","","","","",""];
 player="X";
 document.getElementById("result").innerHTML="";
 draw();
-}
-
-draw();
-
-
-
-/* T REX */
-
-let dino=document.getElementById("dino");
-let obstacle=document.getElementById("obstacle");
-let score=0;
-
-document.addEventListener("keydown",e=>{
-if(e.code=="Space"){
-jump();
-}
-});
-
-function jump(){
-
-if(!dino.classList.contains("jump")){
-dino.classList.add("jump");
-
-setTimeout(()=>{
-dino.classList.remove("jump");
-},500);
-
-}
-
-}
-
-
-let timer=setInterval(()=>{
 
 let dinoBottom=parseInt(
 getComputedStyle(dino).bottom
