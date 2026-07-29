@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FunBox Games</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#111;
+  color:white;
+  text-align:center;
+}
+
+h1{
+  color:#00ff99;
+}
+
+button{
+  padding:10px 20px;
+  margin:10px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:18px;
+}
+
+.game{
+  background:#222;
+  padding:20px;
+  margin:20px;
+  border-radius:20px;
+}
+
+/* Tic Tac Toe */
+#board{
+  display:grid;
+  grid-template-columns:repeat(3,100px);
+  gap:5px;
+  justify-content:center;
+}
+
+.cell{
+  width:100px;
+  height:100px;
+  background:#333;
+  font-size:50px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* T Rex */
+#gameArea{
+  width:400px;
+  height:200px;
+  background:white;
+  margin:auto;
+  position:relative;
+  overflow:hidden;
+}
+
+#dino{
+  width:40px;
+  height:40px;
+  background:green;
+  position:absolute;
+  bottom:0;
+  left:50px;
+}
+
+#obstacle{
+  width:25px;
+  height:50px;
+  background:red;
+  position:absolute;
+  bottom:0;
+  right:0;
+}
+
+.jump{
+  animation:jump .5s;
+}
+
+@keyframes jump{
+  50%{bottom:100px;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 FunBox Games</h1>
+
+
+<div class="game">
+<h2>❌⭕ Tic-Tac-Toe</h2>
+
+<div id="board"></div>
+
+<h3 id="result"></h3>
+
+<button onclick="resetTTT()">Restart</button>
+</div>
+
+
+
+<div class="game">
+
+<h2>🦖 T-Rex Runner</h2>
+
+<div id="gameArea">
+<div id="dino"></div>
+<div id="obstacle"></div>
+</div>
+
+<p>Tap SPACE to jump</p>
+<h3 id="score">Score: 0</h3>
+
+<button onclick="restartDino()">Restart</button>
+
+</div>
+
+
+
+<script>
+
+/* TIC TAC TOE */
+
+let board=[
+"","","",
+"","","",
+"","",""
+];
+
+let player="X";
+
+const boardDiv=document.getElementById("board");
+
+function draw(){
+boardDiv.innerHTML="";
+
+board.forEach((x,i)=>{
+let c=document.createElement("div");
+c.className="cell";
+c.innerHTML=x;
+
+c.onclick=()=>{
+if(board[i]==""){
+board[i]=player;
+player=player=="X"?"O":"X";
+draw();
+check();
+}
+};
+
+boardDiv.appendChild(c);
+});
+}
+
+function check(){
+
+let wins=[
+[0,1,2],
+[3,4,5],
+[6,7,8],
+[0,3,6],
+[1,4,7],
+[2,5,8],
+[0,4,8],
+[2,4,6]
+];
+
+for(let w of wins){
+if(board[w[0]] &&
+board[w[0]]==board[w[1]] &&
+board[w[1]]==board[w[2]]){
+
+document.getElementById("result").innerHTML=
+board[w[0]]+" Wins!";
+
+}
+}
+
+}
+
+function resetTTT(){
+board=["","","","","","","","",""];
+player="X";
+document.getElementById("result").innerHTML="";
+draw();
+}
+
+draw();
+
+
+
+/* T REX */
+
+let dino=document.getElementById("dino");
+let obstacle=document.getElementById("obstacle");
+let score=0;
+
+document.addEventListener("keydown",e=>{
+if(e.code=="Space"){
+jump();
+}
+});
+
+function jump(){
+
+if(!dino.classList.contains("jump")){
+dino.classList.add("jump");
+
+setTimeout(()=>{
+dino.classList.remove("jump");
+},500);
+
+}
+
+}
+
+
+let timer=setInterval(()=>{
+
+let dinoBottom=parseInt(
+getComputedStyle(dino).bottom
+);
+
+let obstacleLeft=parseInt(
+getComputedStyle(obstacle).left
+);
+
+if(obstacleLeft<90 && obstacleLeft>50 && dinoBottom<50){
+
+alert("Game Over! Score: "+score);
+score=0;
+
+}
+
+obstacle.style.left=obstacleLeft-5+"px";
+
+
+if(obstacleLeft<0){
+
+obstacle.style.left="400px";
+score++;
+document.getElementById("score").innerHTML=
+"Score: "+score;
+
+}
+
+},30);
+
+
+function restartDino(){
+score=0;
+obstacle.style.left="400px";
+}
+
+</script>
+
+</body>
+</html>
