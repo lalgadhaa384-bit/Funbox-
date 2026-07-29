@@ -1,104 +1,69 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>FunBox</title>
+
+<title>FunBox Tic Tac Toe</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
+
 body{
 margin:0;
 font-family:Arial;
-background:#111;
+background:linear-gradient(135deg,#101820,#243b55);
 color:white;
 text-align:center;
 }
 
 h1{
 color:#00ff99;
+font-size:38px;
 }
 
-button{
-padding:12px 25px;
-margin:10px;
-font-size:18px;
-border-radius:15px;
-border:0;
-background:#00ff99;
-cursor:pointer;
+.game{
+background:#111b;
+padding:25px;
+margin:auto;
+width:330px;
+border-radius:25px;
 }
-
-.screen{
-display:none;
-}
-
-.active{
-display:block;
-}
-
-/* TTT */
 
 #board{
 display:grid;
 grid-template-columns:repeat(3,90px);
-gap:5px;
+gap:8px;
 justify-content:center;
 }
 
-.box{
+.cell{
+width:90px;
 height:90px;
-background:#333;
-font-size:50px;
+background:#263238;
+border-radius:15px;
+font-size:55px;
 display:flex;
 align-items:center;
 justify-content:center;
-border-radius:10px;
 }
 
-
-/* Dino */
-
-#area{
-width:95%;
-max-width:500px;
-height:220px;
-background:white;
-margin:auto;
-position:relative;
-overflow:hidden;
-border-radius:15px;
+.cell:active{
+transform:scale(.9);
 }
 
-#dino{
-width:45px;
-height:45px;
-background:green;
-position:absolute;
-bottom:0;
-left:50px;
-border-radius:10px;
+button{
+padding:15px 30px;
+margin:15px;
+font-size:20px;
+border:0;
+border-radius:20px;
+background:#00ff99;
+font-weight:bold;
 }
 
-#rock{
-width:30px;
-height:60px;
-background:red;
-position:absolute;
-bottom:0;
-right:0;
-}
-
-.jump{
-animation:jump .6s;
-}
-
-@keyframes jump{
-50%{
-bottom:120px;
-}
-}
-
-#gameover{
-font-size:25px;
-color:red;
+#status{
+font-size:22px;
+color:#fff;
 }
 
 </style>
@@ -108,279 +73,49 @@ color:red;
 
 <body>
 
-<h1>🎮 FunBox</h1>
+
+<h1>❌⭕ Tic Tac Toe</h1>
 
 
-<!-- MENU -->
-
-<div id="menu" class="screen active">
-
-<h2>Select Game</h2>
-
-<button onclick="openDino()">🦖 T-Rex</button>
-<br>
-
-<button onclick="openTTT()">❌⭕ Tic-Tac-Toe</button>
-
-</div>
-
-
-
-<!-- DINO -->
-
-<div id="dinoGame" class="screen">
-
-<h2>🦖 T-Rex Runner</h2>
-
-<div id="area">
-
-<div id="dino"></div>
-
-<div id="rock"></div>
-
-</div>
-
-<h3 id="score">
-Score: 0
-</h3>
-
-<h2 id="gameover"></h2>
-
-<button onclick="jump()">Jump</button>
-
-<button onclick="restartDino()">
-Restart
-</button>
-
-<br>
-
-<button onclick="home()">🏠 Home</button>
-
-</div>
-
-
-
-
-<!-- TTT -->
-
-<div id="tttGame" class="screen">
-
-<h2>❌⭕ Tic-Tac-Toe</h2>
+<div class="game">
 
 <div id="board"></div>
 
-<h2 id="winner"></h2>
 
-<button onclick="resetTTT()">
-Restart
-</button>
+<h2 id="status">
+Your Turn
+</h2>
 
+
+<h3>
+You: <span id="you">0</span>
 <br>
+Computer: <span id="cpu">0</span>
+</h3>
 
-<button onclick="home()">
-🏠 Home
+
+<button onclick="restart()">
+🔄 Restart
 </button>
+
 
 </div>
-
 
 
 
 <script>
 
-
-// SCREEN SYSTEM
-
-function show(id){
-
-document.querySelectorAll(".screen")
-.forEach(x=>x.classList.remove("active"));
-
-document.getElementById(id)
-.classList.add("active");
-
-}
-
-
-function openDino(){
-
-show("dinoGame");
-startDino();
-
-}
-
-
-function openTTT(){
-
-show("tttGame");
-
-}
-
-
-
-function home(){
-
-show("menu");
-
-}
-
-
-
-
-// T REX
-
-let dino=document.getElementById("dino");
-let rock=document.getElementById("rock");
-
-let score=0;
-let playing=false;
-
-
-function startDino(){
-
-score=0;
-playing=true;
-
-document.getElementById("score").innerHTML=
-"Score: 0";
-
-document.getElementById("gameover").innerHTML="";
-
-rock.style.right="0px";
-
-}
-
-
-function jump(){
-
-if(!playing)return;
-
-if(!dino.classList.contains("jump")){
-
-dino.classList.add("jump");
-
-setTimeout(()=>{
-
-dino.classList.remove("jump");
-
-},600);
-
-}
-
-}
-
-
-
-setInterval(()=>{
-
-if(!playing)return;
-
-
-let r=parseInt(
-getComputedStyle(rock).right
-);
-
-
-rock.style.right=(r+5)+"px";
-
-
-if(r>500){
-
-rock.style.right="0px";
-
-score++;
-
-document.getElementById("score").innerHTML=
-"Score: "+score;
-
-}
-
-
-let d=dino.getBoundingClientRect();
-let o=rock.getBoundingClientRect();
-
-
-if(
-d.left<o.right &&
-d.right>o.left &&
-d.bottom>o.top
-){
-
-playing=false;
-
-document.getElementById("gameover")
-.innerHTML="Game Over 😵";
-
-}
-
-
-},30);
-
-
-
-function restartDino(){
-
-startDino();
-
-}
-
-
-
-// TTT
-
-
-let cells=[
+let board=[
 "","","",
 "","","",
 "","",""
 ];
 
-let turn="X";
+let youScore=0;
+let cpuScore=0;
 
+let gameOver=false;
 
-function drawTTT(){
-
-let b=document.getElementById("board");
-
-b.innerHTML="";
-
-
-cells.forEach((x,i)=>{
-
-let c=document.createElement("div");
-
-c.className="box";
-
-c.innerHTML=x;
-
-
-c.onclick=()=>{
-
-if(cells[i]==""){
-
-cells[i]=turn;
-
-turn=turn=="X"?"O":"X";
-
-drawTTT();
-
-checkWin();
-
-}
-
-};
-
-
-b.appendChild(c);
-
-
-});
-
-}
-
-
-
-function checkWin(){
 
 let wins=[
 [0,1,2],
@@ -394,46 +129,214 @@ let wins=[
 ];
 
 
+function draw(){
+
+let area=document.getElementById("board");
+
+area.innerHTML="";
+
+
+board.forEach((x,i)=>{
+
+let box=document.createElement("div");
+
+box.className="cell";
+
+box.innerHTML=x;
+
+
+box.onclick=()=>{
+
+if(board[i]=="" && !gameOver){
+
+board[i]="X";
+
+draw();
+
+
+if(check("X")) return;
+
+
+setTimeout(cpuMove,400);
+
+}
+
+};
+
+
+area.appendChild(box);
+
+
+});
+
+}
+
+
+
+function check(player){
+
 for(let w of wins){
 
 if(
-cells[w[0]] &&
-cells[w[0]]==cells[w[1]] &&
-cells[w[1]]==cells[w[2]]
+board[w[0]]==player &&
+board[w[1]]==player &&
+board[w[2]]==player
 ){
 
-document.getElementById("winner")
-.innerHTML=
-cells[w[0]]+" Wins!";
+gameOver=true;
+
+
+if(player=="X"){
+
+document.getElementById("status")
+.innerHTML="You Win 🎉";
+
+youScore++;
+
+}
+
+else{
+
+document.getElementById("status")
+.innerHTML="Computer Wins 🤖";
+
+cpuScore++;
+
+}
+
+
+update();
+
+return true;
 
 }
 
 }
 
+
+if(!board.includes("")){
+
+gameOver=true;
+
+document.getElementById("status")
+.innerHTML="Draw 🤝";
+
+return true;
+
+}
+
+
+return false;
+
 }
 
 
 
-function resetTTT(){
+function cpuMove(){
 
-cells=[
+if(gameOver)return;
+
+
+let move=findMove("O");
+
+
+if(move==-1)
+move=findMove("X");
+
+
+if(move==-1){
+
+let empty=[];
+
+board.forEach((x,i)=>{
+
+if(x=="") empty.push(i);
+
+});
+
+move=empty[Math.floor(Math.random()*empty.length)];
+
+}
+
+
+board[move]="O";
+
+draw();
+
+check("O");
+
+}
+
+
+
+function findMove(p){
+
+for(let i=0;i<9;i++){
+
+if(board[i]==""){
+
+board[i]=p;
+
+let win=false;
+
+for(let w of wins){
+
+if(
+board[w[0]]==p &&
+board[w[1]]==p &&
+board[w[2]]==p
+)
+win=true;
+
+}
+
+
+board[i]="";
+
+
+if(win)return i;
+
+}
+
+}
+
+
+return -1;
+
+}
+
+
+
+function update(){
+
+document.getElementById("you").innerHTML=youScore;
+
+document.getElementById("cpu").innerHTML=cpuScore;
+
+}
+
+
+
+function restart(){
+
+board=[
 "","","",
 "","","",
 "","",""
 ];
 
-turn="X";
+gameOver=false;
 
-document.getElementById("winner")
-.innerHTML="";
+document.getElementById("status")
+.innerHTML="Your Turn";
 
-drawTTT();
+draw();
 
 }
 
 
-drawTTT();
 
+draw();
 
 </script>
 
